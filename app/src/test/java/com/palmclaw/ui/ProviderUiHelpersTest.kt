@@ -13,6 +13,7 @@ class ProviderUiHelpersTest {
         assertEquals("https://platform.openai.com/api-keys", providerApiPortalUrl("openai"))
         assertEquals("https://openrouter.ai/keys", providerApiPortalUrl(" OpenRouter "))
         assertEquals("https://console.perplexity.ai/", providerApiPortalUrl("perplexity"))
+        assertEquals("https://aimlapi.com/app/keys", providerApiPortalUrl(" AIMLAPI "))
         assertNull(providerApiPortalUrl("unknown"))
     }
 

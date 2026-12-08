@@ -37,6 +37,7 @@ internal fun providerApiPortalUrl(providerId: String): String? {
         "anthropic" -> "https://console.anthropic.com/settings/keys"
         "google" -> "https://aistudio.google.com/app/apikey"
         "openrouter" -> "https://openrouter.ai/keys"
+        "aimlapi" -> "https://aimlapi.com/app/keys"
         "perplexity" -> "https://console.perplexity.ai/"
         "deepseek" -> "https://platform.deepseek.com/api_keys"
         "groq" -> "https://console.groq.com/keys"
@@ -167,7 +168,7 @@ internal fun providerModelHintText(providerId: String): String {
             useChinese = useChinese
         )
 
-        "openrouter" -> localizedText(
+        "openrouter", "aimlapi" -> localizedText(
             "Choose preset or enter manually.",
             "选择预设或手动填写。",
             useChinese = useChinese

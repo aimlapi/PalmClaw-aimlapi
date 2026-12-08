@@ -38,6 +38,7 @@ object ProviderCatalog {
     private const val ANTHROPIC_BASE_URL = "https://api.anthropic.com/v1/messages" // Corrected native endpoint
     private const val GOOGLE_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     private const val OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1/chat/completions"
+    private const val AIMLAPI_BASE_URL = "https://api.aimlapi.com/v1/chat/completions"
     private const val PERPLEXITY_BASE_URL = "https://api.perplexity.ai/v1/sonar"
     private const val DEEPSEEK_BASE_URL = "https://api.deepseek.com/chat/completions"
     private const val GROQ_BASE_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -102,6 +103,18 @@ object ProviderCatalog {
             extraHeaders = mapOf(
                 "HTTP-Referer" to "https://palmclaw.local",
                 "X-Title" to "palmclaw"
+            )
+        ),
+        ProviderProfile(
+            id = "aimlapi",
+            title = "AI/ML API",
+            baseUrl = AIMLAPI_BASE_URL,
+            defaultModel = "openai/gpt-5.4-mini",
+            suggestedModels = listOf(
+                "openai/gpt-5.4-mini",
+                "anthropic/claude-sonnet-4.6",
+                "google/gemini-3.5-flash",
+                "deepseek/deepseek-v4-flash"
             )
         ),
         ProviderProfile(
@@ -260,6 +273,7 @@ object ProviderCatalog {
         "claude" to "anthropic",
         "gemini" to "google",
         "google-gemini" to "google",
+        "aiml" to "aimlapi",
         "pplx" to "perplexity",
         "perplexity-ai" to "perplexity"
     )

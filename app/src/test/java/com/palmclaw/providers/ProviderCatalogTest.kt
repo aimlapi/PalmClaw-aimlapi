@@ -81,4 +81,32 @@ class ProviderCatalogTest {
         )
         assertEquals("perplexity", ProviderCatalog.resolve("pplx").id)
     }
+
+    @Test
+    fun `aimlapi profile uses the openai-compatible endpoint after openrouter`() {
+        val profile = ProviderCatalog.resolve("aimlapi")
+
+        assertEquals("aimlapi", profile.id)
+        assertEquals("AI/ML API", profile.title)
+        assertEquals("https://api.aimlapi.com/v1/chat/completions", profile.baseUrl)
+        assertEquals(ProviderEndpointKind.Exact, profile.endpointKind)
+        assertEquals(ProviderProtocol.OpenAi, profile.defaultProtocol)
+        assertFalse(ProviderCatalog.allowsProtocolSelection("aimlapi"))
+        assertEquals("openai/gpt-5.4-mini", profile.defaultModel)
+        assertEquals(
+            listOf(
+                "openai/gpt-5.4-mini",
+                "anthropic/claude-sonnet-4.6",
+                "google/gemini-3.5-flash",
+                "deepseek/deepseek-v4-flash"
+            ),
+            profile.suggestedModels
+        )
+        assertTrue(profile.extraHeaders.isEmpty())
+        assertTrue(profile.alternateBaseUrls.isEmpty())
+        assertEquals("aimlapi", ProviderCatalog.resolve(" AIML ").id)
+
+        val ids = ProviderCatalog.all().map { it.id }
+        assertEquals(ids.indexOf("openrouter") + 1, ids.indexOf("aimlapi"))
+    }
 }
