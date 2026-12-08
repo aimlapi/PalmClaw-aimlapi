@@ -48,6 +48,10 @@ internal class ToolSettingsCoordinator(
         stateStore.updateToolSettingsState { it.copy(searchKagiApiKey = value) }
     }
 
+    fun onSearchAimlapiApiKeyChanged(value: String) {
+        stateStore.updateToolSettingsState { it.copy(searchAimlapiApiKey = value) }
+    }
+
     fun saveToolSettings(showSuccessMessage: Boolean, showErrorMessage: Boolean) =
         actions.saveToolSettings(showSuccessMessage, showErrorMessage)
 }

@@ -720,6 +720,9 @@ class ChatViewModel(
     fun onSearchKagiApiKeyChanged(value: String) =
         toolSettingsCoordinator.onSearchKagiApiKeyChanged(value)
 
+    fun onSearchAimlapiApiKeyChanged(value: String) =
+        toolSettingsCoordinator.onSearchAimlapiApiKeyChanged(value)
+
     fun onSkillEnabledChanged(skillName: String, enabled: Boolean) =
         skillSettingsCoordinator.onSkillEnabledChanged(skillName, enabled)
 
@@ -2233,7 +2236,8 @@ class ChatViewModel(
                 braveApiKey = state.searchBraveApiKey.trim(),
                 tavilyApiKey = state.searchTavilyApiKey.trim(),
                 jinaApiKey = state.searchJinaApiKey.trim(),
-                kagiApiKey = state.searchKagiApiKey.trim()
+                kagiApiKey = state.searchKagiApiKey.trim(),
+                aimlapiApiKey = state.searchAimlapiApiKey.trim()
             )
         )
     }

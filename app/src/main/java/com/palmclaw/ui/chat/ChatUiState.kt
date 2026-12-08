@@ -83,6 +83,7 @@ data class ChatUiState(
     val settingsSearchTavilyApiKey: String = "",
     val settingsSearchJinaApiKey: String = "",
     val settingsSearchKagiApiKey: String = "",
+    val settingsSearchAimlapiApiKey: String = "",
     val settingsTokenInput: Long = 0L,
     val settingsTokenOutput: Long = 0L,
     val settingsTokenTotal: Long = 0L,

@@ -201,7 +201,8 @@ class ConfigStore(context: Context) {
                 braveApiKey = getSecretString(KEY_SEARCH_BRAVE_API_KEY),
                 tavilyApiKey = getSecretString(KEY_SEARCH_TAVILY_API_KEY),
                 jinaApiKey = getSecretString(KEY_SEARCH_JINA_API_KEY),
-                kagiApiKey = getSecretString(KEY_SEARCH_KAGI_API_KEY)
+                kagiApiKey = getSecretString(KEY_SEARCH_KAGI_API_KEY),
+                aimlapiApiKey = getSecretString(KEY_SEARCH_AIMLAPI_API_KEY)
             )
         )
     }
@@ -315,6 +316,7 @@ class ConfigStore(context: Context) {
             .putSecretString(KEY_SEARCH_TAVILY_API_KEY, config.searchProviderConfigs.tavilyApiKey.trim())
             .putSecretString(KEY_SEARCH_JINA_API_KEY, config.searchProviderConfigs.jinaApiKey.trim())
             .putSecretString(KEY_SEARCH_KAGI_API_KEY, config.searchProviderConfigs.kagiApiKey.trim())
+            .putSecretString(KEY_SEARCH_AIMLAPI_API_KEY, config.searchProviderConfigs.aimlapiApiKey.trim())
             .apply()
     }
 
@@ -714,6 +716,7 @@ class ConfigStore(context: Context) {
         private const val KEY_SEARCH_TAVILY_API_KEY = "search_tavily_api_key"
         private const val KEY_SEARCH_JINA_API_KEY = "search_jina_api_key"
         private const val KEY_SEARCH_KAGI_API_KEY = "search_kagi_api_key"
+        private const val KEY_SEARCH_AIMLAPI_API_KEY = "search_aimlapi_api_key"
         private const val KEY_TOKEN_INPUT_TOKENS = "token_input_tokens"
         private const val KEY_TOKEN_OUTPUT_TOKENS = "token_output_tokens"
         private const val KEY_TOKEN_TOTAL_TOKENS = "token_total_tokens"

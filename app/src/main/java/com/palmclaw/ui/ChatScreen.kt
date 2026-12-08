@@ -912,6 +912,7 @@ fun ChatScreen(vm: ChatViewModel) {
                             onSearchTavilyApiKeyChange = vm::onSearchTavilyApiKeyChanged,
                             onSearchJinaApiKeyChange = vm::onSearchJinaApiKeyChanged,
                             onSearchKagiApiKeyChange = vm::onSearchKagiApiKeyChanged,
+                            onSearchAimlapiApiKeyChange = vm::onSearchAimlapiApiKeyChanged,
                             onSkillEnabledChange = vm::onSkillEnabledChanged,
                             onSkillAllowIncompatibleChange = vm::onSkillAllowIncompatibleChanged,
                             onSelectInstalledSkill = vm::selectInstalledSkill,

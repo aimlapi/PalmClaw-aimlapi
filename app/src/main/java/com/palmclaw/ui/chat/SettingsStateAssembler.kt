@@ -164,6 +164,7 @@ internal object SettingsStateAssembler {
             settingsSearchTavilyApiKey = config.searchProviderConfigs.tavilyApiKey,
             settingsSearchJinaApiKey = config.searchProviderConfigs.jinaApiKey,
             settingsSearchKagiApiKey = config.searchProviderConfigs.kagiApiKey,
+            settingsSearchAimlapiApiKey = config.searchProviderConfigs.aimlapiApiKey,
             settingsCronEnabled = inputs.cronConfig.enabled,
             settingsCronMinEveryMs = inputs.cronConfig.minEveryMs.toString(),
             settingsCronMaxJobs = inputs.cronConfig.maxJobs.toString(),

@@ -736,6 +736,7 @@ internal fun SettingsContent(
     onSearchTavilyApiKeyChange: (String) -> Unit,
     onSearchJinaApiKeyChange: (String) -> Unit,
     onSearchKagiApiKeyChange: (String) -> Unit,
+    onSearchAimlapiApiKeyChange: (String) -> Unit,
     onSkillEnabledChange: (String, Boolean) -> Unit,
     onSkillAllowIncompatibleChange: (String, Boolean) -> Unit,
     onSelectInstalledSkill: (String) -> Unit,
@@ -851,7 +852,8 @@ internal fun SettingsContent(
             toolSettingsState.searchBraveApiKey,
             toolSettingsState.searchTavilyApiKey,
             toolSettingsState.searchJinaApiKey,
-            toolSettingsState.searchKagiApiKey
+            toolSettingsState.searchKagiApiKey,
+            toolSettingsState.searchAimlapiApiKey
         )
         SettingsPanelPage.Skills -> listOf(
             skillsDiscoveryState.installedSkills.map { skill ->
@@ -979,6 +981,7 @@ internal fun SettingsContent(
                         onSearchTavilyApiKeyChange = onSearchTavilyApiKeyChange,
                         onSearchJinaApiKeyChange = onSearchJinaApiKeyChange,
                         onSearchKagiApiKeyChange = onSearchKagiApiKeyChange,
+                        onSearchAimlapiApiKeyChange = onSearchAimlapiApiKeyChange,
                         onSaveToolsPage = { onSaveCurrentPage(SettingsPanelPage.Tools) }
                     )
                 )

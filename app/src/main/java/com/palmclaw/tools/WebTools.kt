@@ -50,6 +50,26 @@ fun createWebToolSet(
     )
 }
 
+internal const val AIMLAPI_TOOLBOX_HOST = "tools.aimlapi.com"
+internal const val AIMLAPI_TOOLBOX_RUN_URL = "https://$AIMLAPI_TOOLBOX_HOST/v1/tools/run"
+
+internal fun aimlapiToolboxClient(client: OkHttpClient): OkHttpClient {
+    return client.newBuilder()
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .build()
+}
+
+internal fun buildAimlapiToolboxRequest(apiKey: String, jsonBody: String): Request {
+    return Request.Builder()
+        .url(AIMLAPI_TOOLBOX_RUN_URL)
+        .header("User-Agent", USER_AGENT)
+        .header("Accept", "application/json")
+        .header("Authorization", "Bearer $apiKey")
+        .post(jsonBody.toRequestBody(JSON_MEDIA_TYPE))
+        .build()
+}
+
 private class WebSearchTool(
     private val client: OkHttpClient,
     private val searchSettingsProvider: () -> SearchProviderRuntimeConfig
@@ -92,6 +112,7 @@ private class WebSearchTool(
                 SearchProviderId.Tavily -> searchTavily(query, count, settings.configs.tavilyApiKey)
                 SearchProviderId.Jina -> searchJina(query, count, settings.configs.jinaApiKey)
                 SearchProviderId.Kagi -> searchKagi(query, count, settings.configs.kagiApiKey)
+                SearchProviderId.AimlApi -> searchAimlapi(query, count, settings.configs.aimlapiApiKey)
             }
             if (items.isEmpty()) return@runCatching ok("No results for: $query")
             val content = buildResultContent(query, items)
@@ -220,6 +241,34 @@ private class WebSearchTool(
             }
             parseKagiResults(responseBody, count)
         }
+    }
+
+    private fun searchAimlapi(query: String, count: Int, apiKey: String): List<SearchItem> {
+        val normalizedKey = requireApiKey("aimlapi", apiKey)
+        val body = """
+            {
+              "tool": "web/search",
+              "input": {
+                "query": ${Json.encodeToString(String.serializer(), query)},
+                "max_results": $count
+              }
+            }
+        """.trimIndent()
+        val request = buildAimlapiToolboxRequest(normalizedKey, body)
+        // The key must only reach tools.aimlapi.com, so redirects are reported instead of followed.
+        return aimlapiToolboxClient(client).newCall(request).execute().use { response ->
+            val responseBody = response.body?.string().orEmpty()
+            if (!response.isSuccessful) {
+                throw IllegalStateException("AI/ML API HTTP ${response.code}")
+            }
+            parseAimlapiResults(responseBody, count)
+        }
+    }
+
+    private fun parseAimlapiResults(body: String, limit: Int): List<SearchItem> {
+        val root = runCatching { Json.parseToJsonElement(body).jsonObject }.getOrElse { return emptyList() }
+        val results = (root["output"] as? JsonObject)?.get("results") as? JsonArray ?: return emptyList()
+        return parseResultArray(results, limit, titleKeys = listOf("title"), urlKeys = listOf("url"), snippetKeys = listOf("snippet"))
     }
 
     private fun parseBraveResults(body: String, limit: Int): List<SearchItem> {

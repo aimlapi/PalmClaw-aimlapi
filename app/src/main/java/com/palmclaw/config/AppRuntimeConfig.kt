@@ -8,7 +8,8 @@ enum class SearchProviderId(val wireValue: String) {
     Brave("brave"),
     Tavily("tavily"),
     Jina("jina"),
-    Kagi("kagi");
+    Kagi("kagi"),
+    AimlApi("aimlapi");
 
     companion object {
         fun fromRaw(raw: String?): SearchProviderId {
@@ -24,7 +25,8 @@ data class SearchProviderConfigs(
     val braveApiKey: String = "",
     val tavilyApiKey: String = "",
     val jinaApiKey: String = "",
-    val kagiApiKey: String = ""
+    val kagiApiKey: String = "",
+    val aimlapiApiKey: String = ""
 )
 
 @Serializable

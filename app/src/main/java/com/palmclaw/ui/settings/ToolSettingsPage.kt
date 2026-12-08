@@ -44,6 +44,7 @@ internal data class ToolSettingsPageActions(
     val onSearchTavilyApiKeyChange: (String) -> Unit,
     val onSearchJinaApiKeyChange: (String) -> Unit,
     val onSearchKagiApiKeyChange: (String) -> Unit,
+    val onSearchAimlapiApiKeyChange: (String) -> Unit,
     val onSaveToolsPage: () -> Unit
 )
 
@@ -161,6 +162,7 @@ private fun SearchProviderSettingsSection(
                 SearchProviderId.Tavily -> state.searchTavilyApiKey
                 SearchProviderId.Jina -> state.searchJinaApiKey
                 SearchProviderId.Kagi -> state.searchKagiApiKey
+                SearchProviderId.AimlApi -> state.searchAimlapiApiKey
                 SearchProviderId.DuckDuckGo -> ""
             }
             val providerEnabledMessage = tr(
@@ -196,6 +198,7 @@ private fun SearchProviderSettingsSection(
                         SearchProviderId.Tavily -> actions.onSearchTavilyApiKeyChange(value)
                         SearchProviderId.Jina -> actions.onSearchJinaApiKeyChange(value)
                         SearchProviderId.Kagi -> actions.onSearchKagiApiKeyChange(value)
+                        SearchProviderId.AimlApi -> actions.onSearchAimlapiApiKeyChange(value)
                         SearchProviderId.DuckDuckGo -> Unit
                     }
                     actions.onSaveToolsPage()
@@ -380,6 +383,11 @@ private fun searchProviderOptions(): List<UiSearchProviderOption> {
             id = SearchProviderId.Kagi,
             displayName = "Kagi",
             envHint = "KAGI_API_KEY"
+        ),
+        UiSearchProviderOption(
+            id = SearchProviderId.AimlApi,
+            displayName = "AI/ML API",
+            envHint = "AIMLAPI_API_KEY"
         )
     )
 }
